@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Interrupting Essay</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  </head>
+
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="title">
+          <div class="h1">Interrupting Essay</div>
+          <div class="sub">Toggle the mode. In interrupting mode, quotes expand as you scroll into them.</div>
+        </div>
+
+        <label class="toggle">
+          <input id="modeToggle" type="checkbox" />
+          <span class="toggle-ui" aria-hidden="true"></span>
+          <span class="toggle-label">Interrupting mode</span>
+        </label>
+      </div>
+    </header>
+
+    <main id="essay" class="essay">
+      <header class="essay-header">
+        <p>Elijah Ager Luckett</p>
+        <p>Prof. Shelley Jackson</p>
+        <p>The Unnamable</p>
+        <p>12/17/25 - forever</p>
+        <h1>Interrupting Narratives</h1>
+      </header>
+      {% for p in paragraphs %}
+        <p class="para">{{ p|safe }}</p>
+      {% endfor %}
+    </main>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+  </body>
+</html>
